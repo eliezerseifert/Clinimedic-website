@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLINIMEDIC - O software médico que simplifica sua gestão</title>
+    <meta name="description" content="Automatize agendamentos, prontuários, financeiro, estoque e faturamento em uma única plataforma moderna e segura.">
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CLINIMEDIC - Gestão Clínica Completa">
+    <meta property="og:description" content="A plataforma premium que centraliza tudo o que sua clínica precisa.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CLINIMEDIC",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "description": "Software médico que simplifica a gestão de clínicas e consultórios."
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Dependencies -->
+    <style>
+        /* Lenis Smooth Scroll Setup */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        /* Custom Properties based on Design System */
+        :root {
+            --color-primary: #3DB5B4;
+            --color-primary-rgb: 61, 181, 180;
+            --color-secondary: #124A6E;
+            --color-secondary-rgb: 18, 74, 110;
+            --color-tertiary: #8BA3B5;
+            --color-tertiary-rgb: 139, 163, 181;
+            
+            --bg-color: #FAFCFC;
+            --bg-glass: rgba(255, 255, 255, 0.75);
+            
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            
+            --font-main: 'Poppins', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            
+            --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a { text-decoration: none; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+        /* Focus styles for accessibility */
+        :focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Background Effects */
+        .bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(to bottom, #ffffff, var(--bg-color));
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(120px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: drift 15s infinite alternate ease-in-out;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            background: rgba(var(--color-primary-rgb), 0.35);
+            width: 700px;
+            height: 700px;
+            top: -20%;
+            right: -10%;
+        }
+
+        .blob-2 {
+            background: rgba(var(--color-secondary-rgb), 0.25);
+            width: 600px;
+            height: 600px;
+            bottom: -20%;
+            left: -10%;
+            animation-delay: -5s;
+            animation-duration: 18s;
+        }
+
+        .blob-3 {
+            background: rgba(var(--color-tertiary-rgb), 0.3);
+            width: 450px;
+            height: 450px;
+            top: 40%;
+            left: 40%;
+            animation-delay: -2s;
+            animation-duration: 20s;
+        }
+
+        @keyframes drift {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(30px, -30px); }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all 0.5s var(--ease-premium);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        .header.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 1rem 0;
+            box-shadow: 0 10px 40px -10px rgba(18, 74, 110, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-secondary);
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .logo i {
+            color: var(--color-primary);
+            font-size: 1.4rem;
+            transition: transform 0.5s var(--ease-premium);
+        }
+
+        .logo:hover i {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 8px rgba(var(--color-primary-rgb), 0.5));
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-primary);
+            transition: width 0.3s var(--ease-premium);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s var(--ease-premium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline {
+            color: var(--color-secondary);
+            border: 1px solid rgba(18, 74, 110, 0.2);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-secondary);
+            background: rgba(18, 74, 110, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -5px rgba(var(--color-primary-rgb), 0.4);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(60deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: rotate(30deg) translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px -5px rgba(var(--color-primary-rgb), 0.5);
+            background: #349E9D;
+        }
+
+        .btn-primary:hover::after {
+            transform: rotate(30deg) translateX(100%);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -5px rgba(var(--color-secondary-rgb), 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px -5px rgba(var(--color-secondary-rgb), 0.4);
+            background: #0f3d5a;
+        }
+
+        /* Mobile menu toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 5rem;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            min-height: calc(100vh - 100px);
+        }
+
+        .hero-content {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 3.5vw, 3.25rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero .subheadline {
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: nowrap;
+        }
+
+        .hero-ctas .btn {
+            padding: 1rem 2rem;
+            font-size: 1.05rem;
+        }
+
+        .hero-ctas .btn i {
+            transition: transform 0.3s var(--ease-premium);
+        }
+
+        .hero-ctas .btn:hover i {
+            transform: translateX(4px);
+        }
+
+        .trust-box {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-item i {
+            color: var(--color-primary);
+            font-size: 1rem;
+        }
+
+        /* Hero Image Area */
+        .hero-visual-container {
+            position: absolute;
+            right: -15%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 75%;
+            max-width: 1400px;
+            z-index: 5;
+        }
+
+        .hero-visual {
+            position: relative;
+            perspective: 1200px;
+            width: 100%;
+        }
+
+        .image-wrapper {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float-img 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            transform: translateZ(30px); /* For Vanilla Tilt depth */
+        }
+
+        @keyframes float-img {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .nav-menu { display: none; }
+            .header-actions { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-content { width: 55%; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+                gap: 4rem;
+                justify-content: center;
+                padding-bottom: 4rem;
+            }
+            .hero-content {
+                width: 100%;
+                align-items: center;
+                padding-top: 2rem;
+            }
+            .hero .subheadline {
+                max-width: 100%;
+            }
+            .hero-ctas {
+                flex-direction: row;
+                justify-content: center;
+                width: 100%;
+            }
+            .hero-ctas .btn {
+                width: auto;
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            .trust-box {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-visual-container {
+                position: relative;
+                width: 100%;
+                right: 0;
+                top: 0;
+                transform: none;
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background -->
+    <div class="bg-canvas">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="CLINIMEDIC Home">
+                <img src="Clinimedic-horizontal.svg" alt="CLINIMEDIC Logo" style="width: 250px; height: auto;">
+            </a>
+
+            <nav class="nav-menu" aria-label="Main Navigation">
+                <a href="#recursos" class="nav-link">Recursos</a>
+                <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
+                <a href="#planos" class="nav-link">Planos</a>
+                <a href="#blog" class="nav-link">Blog</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#login" class="btn btn-outline">Entrar</a>
+                <a href="#teste" class="btn btn-primary">Teste grátis</a>
+            </div>
+
+            <button class="mobile-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                
+                <!-- Left Content -->
+                <div class="hero-content">
+                    
+                    <h1 class="g-fade-up g-delay-1">
+                        O software médico que revoluciona os <span class="gradient-text">agendamentos pelo WhatsApp</span> da sua clínica.
+                    </h1>
+                    
+                    <p class="subheadline g-fade-up g-delay-2">
+                        Automatize agendamentos, prontuários, financeiro, estoque, faturamento, convênios e muito mais em uma única plataforma moderna e segura.
+                    </p>
+                    
+                    <div class="hero-ctas g-fade-up g-delay-3">
+                        <a href="#comecar" class="btn btn-secondary">
+                            Começar gratuitamente <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#falar" class="btn btn-outline">
+                            Conversar com especialista
+                        </a>
+                    </div>
+                    
+                    <div class="trust-box g-fade-up g-delay-4">
+                        <div class="trust-item">
+                            <i class="fa-solid fa-check-circle"></i> Sem cartão de crédito
+                        </div>
+                        <div class="trust-item">
+                            <i class="fa-solid fa-check-circle"></i> Cancelamento livre
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="hero-visual-container">
+                    <div class="hero-visual g-fade-in g-delay-5">
+                        <div class="image-wrapper" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+                            <img src="imagem-notebook.png" alt="Interface do sistema CLINIMEDIC em um notebook" width="800" height="600">
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts CDN -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+    <!-- Vanilla Tilt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <!-- Main Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Initialize Lenis Smooth Scroll
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // 2. Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 3. GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Setup initial states for elements
+            gsap.set('.g-fade-up', { y: 40, opacity: 0 });
+            gsap.set('.g-fade-in', { opacity: 0, scale: 0.95 });
+
+            // Create timeline for Hero entrance
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 } });
+
+            tl.to('.g-fade-up', {
+                y: 0,
+                opacity: 1,
+                stagger: 0.15,
+                delay: 0.2
+            })
+            .to('.g-fade-in', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.5,
+                ease: 'power2.out'
+            }, "-=0.8");
+
+            // Subtle parallax effect on mouse move for the background blobs
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+                gsap.to('.blob-1', { x: x, y: y, duration: 1, ease: 'power1.out' });
+                gsap.to('.blob-2', { x: -x * 1.5, y: -y * 1.5, duration: 1, ease: 'power1.out' });
+            });
+        });
+    </script>
+</body>
+</html>

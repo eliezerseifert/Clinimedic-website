@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CLINIMEDIC - Design System & Guia de Estilo v1.0</title>
+
+<!-- Frameworks e Scripts dos Arquivos Originais -->
+<script src="../../white-medical/assets/resource_3fa48481346f.js"></script>
+<script src="../../white-medical/assets/iconify_654a1ef798a3.js"></script>
+<script src="../../white-medical/assets/lucide_latest_2eebd0ebe8c2.js"></script>
+<link href="../../white-medical/assets/css2_19fd9cc6b396.css" rel="stylesheet"/>
+<script src="../../white-medical/assets/chart_ba9eca532d10.js"></script>
+
+<!-- Fallbacks CDN para execução autônoma -->
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Cores Principais Clinimedic */
+  --color-primary: #3DB5B4;
+  --color-primary-rgb: 61, 181, 180;
+  --color-secondary: #124A6E;
+  --color-secondary-rgb: 18, 74, 110;
+  --color-tertiary: #8BA3B5;
+  --color-tertiary-rgb: 139, 163, 181;
+  
+  /* Definições de Grid e Beams */
+  --gx-1: 6%;
+  --gx-2: 26%;
+  --gx-3: 64%;
+  --gx-4: 94%;
+  --gy-1: 90px;
+  --gy-2: 60vh;
+  --gy-3: 92vh;
+  --grid-color: rgba(18, 74, 110, 0.06);
+  --beam-color: #3DB5B4;
+}
+
+body { 
+  font-family: 'Poppins', sans-serif; 
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading { 
+  font-family: 'Poppins', sans-serif; 
+}
+
+.font-mono-code {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Regra Global: Todos os botões 100% arredondados (rounded-full) */
+button, .btn, .btn-shimmer, a.btn, a.btn-shimmer, input[type="button"], input[type="submit"] {
+  border-radius: 9999px !important;
+}
+
+/* Color Classes Utilitárias */
+.text-clinimedic-primary { color: #3DB5B4; }
+.bg-clinimedic-primary { background-color: #3DB5B4; }
+.border-clinimedic-primary { border-color: #3DB5B4; }
+
+.text-clinimedic-secondary { color: #124A6E; }
+.bg-clinimedic-secondary { background-color: #124A6E; }
+.border-clinimedic-secondary { border-color: #124A6E; }
+
+.text-clinimedic-tertiary { color: #8BA3B5; }
+.bg-clinimedic-tertiary { background-color: #8BA3B5; }
+.border-clinimedic-tertiary { border-color: #8BA3B5; }
+
+/* Gradients */
+.bg-gradient-clinimedic {
+  background: linear-gradient(135deg, #124A6E 0%, #3DB5B4 100%);
+}
+.bg-gradient-clinimedic-soft {
+  background: linear-gradient(135deg, rgba(18, 74, 110, 0.04) 0%, rgba(61, 181, 180, 0.08) 100%);
+}
+.text-gradient-clinimedic {
+  background: linear-gradient(135deg, #124A6E 0%, #3DB5B4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-teal-emerald {
+  background: linear-gradient(135deg, #3DB5B4 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Lettering Transparente & Outlines */
+.text-stroke-secondary {
+  -webkit-text-stroke: 1.5px #124A6E;
+  color: transparent;
+}
+.text-stroke-primary {
+  -webkit-text-stroke: 1.5px #3DB5B4;
+  color: transparent;
+}
+.text-stroke-light {
+  -webkit-text-stroke: 1px rgba(18, 74, 110, 0.2);
+  color: transparent;
+}
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px #ffffff;
+  color: transparent;
+}
+
+/* Watermark Text Background */
+.watermark-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  -webkit-text-stroke: 1.5px rgba(18, 74, 110, 0.04);
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Lines & Beams */
+.grid-line-v {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--grid-color);
+  z-index: 0;
+}
+.grid-line-h {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--grid-color);
+  z-index: 0;
+}
+.marker {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #124A6E;
+  border-radius: 1px;
+  z-index: 30;
+  opacity: 0;
+  animation: fade-in 0.5s ease-out 1s forwards;
+}
+
+@keyframes beam-h {
+  0% { left: -200px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes beam-v {
+  0% { top: -200px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.beam-h {
+  position: absolute;
+  height: 1.5px;
+  width: 220px;
+  background: linear-gradient(90deg, transparent, #3DB5B4, transparent);
+  z-index: 10;
+  opacity: 0;
+}
+.beam-v {
+  position: absolute;
+  width: 1.5px;
+  height: 220px;
+  background: linear-gradient(180deg, transparent, #3DB5B4, transparent);
+  z-index: 10;
+  opacity: 0;
+}
+
+/* Animations */
+@keyframes reveal-up {
+  0% { clip-path: inset(100% 0 0 0); transform: translateY(24px); opacity: 0; }
+  100% { clip-path: inset(0 0 0 0); transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(61, 181, 180, 0.4); }
+  50% { box-shadow: 0 0 25px 6px rgba(61, 181, 180, 0.5); }
+}
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-reveal {
+  opacity: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+.animate-marquee {
+  animation: marquee-scroll 25s linear infinite;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-100 { animation-delay: 0.1s; transition-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; transition-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; transition-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; transition-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; transition-delay: 0.5s; }
+
+/* Design System Utilities */
+.ds-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  position: relative;
+  background-color: #ffffff;
+}
+.ds-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #124A6E;
+  background-color: rgba(61, 181, 180, 0.12);
+  border: 1px solid rgba(61, 181, 180, 0.25);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+}
+.ds-swatch {
+  width: 100%;
+  height: 85px;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(18, 74, 110, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ds-swatch:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(18, 74, 110, 0.15);
+}
+
+/* Button Shimmer */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: rotate(30deg) translateX(-100%);
+  transition: transform 0.8s ease;
+}
+.btn-shimmer:hover::after {
+  transform: rotate(30deg) translateX(100%);
+}
+
+/* Tooltip */
+.tooltip-trigger { position: relative; display: inline-block; }
+.tooltip-trigger .tooltip-box {
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.tooltip-trigger:hover .tooltip-box {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Linear Mask Fade */
+.mask-linear-fade {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+</style>
+</head>
+
+<body class="bg-white text-slate-900 min-h-screen w-full selection:bg-[#3DB5B4]/20 selection:text-[#124A6E] relative overflow-x-hidden antialiased">
+
+<!-- Ambient Background Glows -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+  <div class="absolute top-[-5%] right-[-5%] w-[650px] lg:w-[950px] h-[650px] lg:h-[950px] bg-[#3DB5B4]/10 rounded-full blur-[100px] lg:blur-[140px] opacity-70"></div>
+  <div class="absolute bottom-[-5%] left-[-5%] w-[550px] lg:w-[750px] h-[550px] lg:h-[750px] bg-[#124A6E]/10 rounded-full blur-[100px] lg:blur-[140px] opacity-60"></div>
+</div>
+
+<!-- Global Grid System Background -->
+<div class="fixed inset-0 z-0 pointer-events-none hidden lg:block h-screen">
+  <div class="grid-line-v" style="left: var(--gx-1)"></div>
+  <div class="grid-line-v" style="left: var(--gx-2)">
+    <div class="beam-v" style="animation: beam-v 7s infinite 1s;"></div>
+  </div>
+  <div class="grid-line-v" style="left: var(--gx-3)">
+    <div class="beam-v" style="animation: beam-v 8s infinite 3s;"></div>
+  </div>
+  <div class="grid-line-v" style="left: var(--gx-4)"></div>
+  <div class="grid-line-h" style="top: var(--gy-1)"></div>
+  <div class="grid-line-h" style="top: 38%"></div>
+  <div class="grid-line-h" style="top: 76%"></div>
+</div>
+
+<!-- Floating Action Button (WhatsApp Widget Clone) -->
+<div class="fixed bottom-6 left-6 z-[90]">
+  <a href="https://wa.me/553140420882?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20CLINIMEDIC." 
+     target="_blank" 
+     class="w-13 h-13 bg-[#3DB5B4] text-white rounded-full flex items-center justify-center shadow-lg shadow-[#3DB5B4]/30 hover:scale-110 hover:bg-[#2ca1a0] transition-all duration-300 group">
+    <span class="iconify w-7 h-7" data-icon="solar:chat-round-dots-bold"></span>
+    <span class="absolute left-16 bg-[#124A6E] text-white text-xs font-medium px-3 py-1.5 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-md pointer-events-none">
+      Fale Conosco no WhatsApp
+    </span>
+  </a>
+</div>
+
+<!-- Dynamic Watermark Background Text -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 z-0 pointer-events-none hidden lg:block overflow-hidden w-full text-center">
+  <span class="watermark-text text-[11rem] leading-none opacity-40">CLINIMEDIC</span>
+</div>
+
+<!-- Header / Navigation Bar -->
+<nav class="sticky top-0 z-[100] w-full h-[76px] lg:h-[88px] flex items-center justify-between px-6 lg:px-[6%] border-b border-slate-100 bg-white/85 backdrop-blur-md transition-all">
+  <div class="flex items-center gap-3">
+    <img src="Clinimedic-horizontal.svg" alt="CLINIMEDIC" class="h-10 lg:h-11 w-auto" />
+    <span class="text-[10px] font-mono-code bg-[#3DB5B4]/10 text-[#124A6E] border border-[#3DB5B4]/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider hidden sm:inline-block">Design System v1.0</span>
+  </div>
+
+  <div class="hidden lg:flex text-xs font-semibold uppercase tracking-wider text-slate-500 gap-x-8 items-center">
+    <a href="#typography" class="hover:text-[#3DB5B4] transition-colors py-1">Tipografia</a>
+    <a href="#colors" class="hover:text-[#3DB5B4] transition-colors py-1">Cores</a>
+    <a href="#components" class="hover:text-[#3DB5B4] transition-colors py-1">Componentes</a>
+    <a href="#icons" class="hover:text-[#3DB5B4] transition-colors py-1">Ícones</a>
+    <a href="#motion" class="hover:text-[#3DB5B4] transition-colors py-1">Animações</a>
+    <a href="#demo" class="hover:text-[#3DB5B4] transition-colors py-1">Módulo Demo</a>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <button onclick="document.getElementById('demo-modal').classList.remove('hidden')" 
+            class="hidden md:flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-[#124A6E] text-white py-2.5 px-5 rounded-full hover:bg-[#3DB5B4] transition-all shadow-md shadow-[#124A6E]/15 hover:shadow-lg hover:shadow-[#3DB5B4]/25 btn-shimmer">
+      <span class="iconify w-4 h-4" data-icon="solar:eye-linear"></span>
+      Testar Modal
+    </button>
+    <button class="lg:hidden text-slate-600 hover:text-[#124A6E] transition-colors" id="open-menu">
+      <span class="iconify w-7 h-7" data-icon="solar:hamburger-menu-linear"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========================================== -->
+<!-- 0) FIRST FOLD: HERO DEMONSTRATION -->
+<!-- ========================================== -->
+<section class="flex flex-col lg:block lg:h-[calc(100vh-88px)] z-10 w-full relative overflow-hidden bg-white/40">
+  
+  <!-- Hero Main Text Block -->
+  <div class="order-1 flex flex-col lg:py-0 lg:absolute lg:top-0 lg:right-[38%] lg:bottom-[6%] lg:left-[26%] lg:pr-10 lg:pl-10 z-20 pointer-events-none pt-16 pr-6 pb-12 pl-6 relative justify-center">
+    
+    <div class="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#3DB5B4]/10 border border-[#3DB5B4]/30 text-[#124A6E] text-[11px] font-bold uppercase tracking-widest mb-6 w-max animate-reveal delay-100 shadow-sm">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3DB5B4] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3DB5B4]"></span>
+      </span>
+      Design System Oficial Clinimedic
+    </div>
+
+    <!-- Lettering Transparente e Tipografia Combinada -->
+    <h1 class="sm:text-6xl md:text-7xl lg:text-[3.5rem] xl:text-[4.25rem] leading-[1] lg:leading-[0.94] lg:text-left text-4xl font-bold tracking-tight text-center">
+      <span class="block text-[#124A6E] animate-reveal delay-100">CLINIMEDIC</span>
+      <span class="block text-stroke-secondary lg:ml-[0.25em] animate-reveal delay-200">
+        DESIGN SYSTEM
+      </span>
+      <span class="block text-gradient-clinimedic animate-reveal delay-300">
+        CRIATIVO & BRANCO
+      </span>
+    </h1>
+
+    <p class="pointer-events-auto text-base lg:text-lg text-slate-500 font-normal leading-relaxed mt-6 max-w-xl text-center lg:text-left animate-reveal delay-400">
+      Visual limpo, sofisticado e de alta precisão médica. Desenvolvido com base em <strong class="text-[#124A6E]">Tailwind CSS</strong>, <strong class="text-[#3DB5B4]">Solar Icons</strong> e micro-animações dinâmicas.
+    </p>
+
+    <div class="flex animate-reveal delay-500 lg:justify-start lg:mt-10 pointer-events-auto mt-8 gap-x-5 gap-y-4 items-center justify-center flex-wrap">
+      <!-- Botão Primário Shimmer Glow -->
+      <a href="#components" class="group btn-shimmer flex items-center gap-3 px-6 py-3 bg-[#124A6E] hover:bg-[#3DB5B4] text-white rounded-full transition-all duration-300 shadow-md shadow-[#124A6E]/20 hover:shadow-xl hover:shadow-[#3DB5B4]/35">
+        <span class="text-sm font-semibold tracking-wide">Explorar Componentes</span>
+        <div class="w-8 h-8 bg-white/15 rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-white text-white group-hover:text-[#3DB5B4] transition-all">
+          <span class="iconify w-4 h-4" data-icon="solar:arrow-right-linear"></span>
+        </div>
+      </a>
+
+      <!-- Botão Secundário Pill -->
+      <a href="#demo" class="group flex items-center gap-3 pl-5 pr-2 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all shadow-sm hover:border-[#3DB5B4]">
+        <span class="text-xs font-semibold text-[#124A6E] uppercase tracking-wider">Ver Módulo Vivo</span>
+        <div class="w-8 h-8 bg-[#3DB5B4]/10 rounded-full flex items-center justify-center text-[#3DB5B4] group-hover:bg-[#3DB5B4] group-hover:text-white transition-colors">
+          <span class="iconify w-4 h-4" data-icon="solar:play-bold"></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sidebar Area Left (Princípios e Status) -->
+  <div class="relative order-2 w-full px-6 py-10 border-y border-slate-100 lg:border-y-0 lg:border-r lg:absolute lg:left-[6%] lg:top-0 lg:bottom-[6%] lg:w-[20%] lg:px-0 lg:py-0 flex flex-col bg-slate-50/40 lg:bg-transparent justify-between">
+    <div class="lg:pt-12 lg:pr-6 animate-reveal delay-200">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#8BA3B5] mb-2">Visão Geral</p>
+      <p class="leading-relaxed lg:text-left text-sm font-normal text-slate-600">
+        Ecossistema visual unificado para clínicas e consultórios médicos modernos.
+      </p>
+    </div>
+
+    <div class="mt-8 lg:mt-0 lg:border-t border-slate-100 lg:pt-6 flex flex-col justify-between animate-reveal delay-300">
+      <!-- Markers -->
+      <div class="hidden lg:block marker -top-[2.5px] -left-[2.5px]"></div>
+      <div class="hidden lg:block marker -top-[2.5px] -right-[2.5px]"></div>
+      
+      <!-- Beam H -->
+      <div class="absolute top-[-1px] left-0 right-0 h-[1px] overflow-hidden hidden lg:block">
+        <div class="beam-h" style="animation: beam-h 5s infinite;"></div>
+      </div>
+
+      <div class="w-full">
+        <p class="text-[10px] font-mono-code font-semibold tracking-widest text-[#124A6E] uppercase mb-4">
+          Core Principles
+        </p>
+        <div class="flex flex-col gap-3">
+          <div class="text-slate-700 font-semibold text-sm flex items-center gap-2.5 bg-white p-2.5 rounded border border-slate-100 shadow-2xs">
+            <span class="iconify w-5 h-5 text-[#3DB5B4]" data-icon="solar:shield-check-linear"></span>
+            Precisão Clínica
+          </div>
+          <div class="text-slate-700 font-semibold text-sm flex items-center gap-2.5 bg-white p-2.5 rounded border border-slate-100 shadow-2xs">
+            <span class="iconify w-5 h-5 text-[#124A6E]" data-icon="solar:heart-pulse-linear"></span>
+            Cuidado Humanizado
+          </div>
+          <div class="text-slate-700 font-semibold text-sm flex items-center gap-2.5 bg-white p-2.5 rounded border border-slate-100 shadow-2xs">
+            <span class="iconify w-5 h-5 text-[#8BA3B5]" data-icon="solar:magic-stick-linear"></span>
+            Interface Elegante
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee Integrado -->
+      <div class="mt-8 pt-4 border-t border-slate-100">
+        <p class="text-[10px] font-mono-code font-semibold tracking-widest text-slate-400 uppercase mb-3">
+          Módulos Integrados
+        </p>
+        <div class="relative w-full h-[32px] flex items-center mask-linear-fade overflow-hidden">
+          <div class="flex gap-8 items-center w-max animate-marquee text-xs font-semibold text-[#124A6E]">
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:calendar-linear"></span> Agenda</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:document-text-linear"></span> Prontuário</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:wallet-linear"></span> Financeiro</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:users-group-two-rounded-linear"></span> Pacientes</span>
+            <!-- Duplicate for infinite marquee loop -->
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:calendar-linear"></span> Agenda</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-[#3DB5B4]" data-icon="solar:document-text-linear"></span> Prontuário</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Grid Cell Top Right -->
+  <div class="relative order-3 w-full h-64 sm:h-80 lg:absolute lg:left-[64%] lg:right-[6%] lg:top-0 lg:h-[58%] lg:border-l border-slate-100 overflow-hidden group animate-reveal delay-200 bg-slate-100">
+    <div class="absolute top-0 bottom-0 left-[-1px] w-[1px] overflow-hidden z-20 hidden lg:block">
+      <div class="beam-v" style="animation: beam-v 4.5s infinite;"></div>
+    </div>
+    <div class="hidden lg:block marker -top-[2.5px] -left-[2.5px]"></div>
+    <div class="hidden lg:block marker -top-[2.5px] -right-[2.5px]"></div>
+    
+    <img alt="Clinimedic Medical Center" 
+         class="group-hover:scale-108 transition-transform duration-1000 ease-out w-full h-full object-cover" 
+         src="../../white-medical/assets/9f023d8e-7464-4eea-9789-18f1b0_f8655a97e45a.webp"/>
+    
+    <div class="absolute inset-0 bg-gradient-to-t from-[#124A6E]/40 via-transparent to-transparent"></div>
+    
+    <div class="absolute bottom-5 left-5 z-20 bg-white/90 backdrop-blur border border-slate-200 p-3 rounded-lg shadow-sm flex items-center gap-3">
+      <div class="w-8 h-8 rounded bg-[#3DB5B4]/15 text-[#3DB5B4] flex items-center justify-center">
+        <span class="iconify w-5 h-5" data-icon="solar:medical-kit-linear"></span>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-[#124A6E]">Unidade Hospitalar</p>
+        <p class="text-[10px] text-slate-500 font-mono-code">CLINIMEDIC ALPHA</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Specimen Card Bottom Right -->
+  <div class="relative order-4 p-6 flex items-center justify-center animate-reveal delay-300 lg:p-0 lg:absolute lg:right-[6%] lg:top-[58%] lg:bottom-[6%] lg:border-l lg:border-t lg:border-slate-100 lg:left-[64%]">
+    <div class="absolute top-[-1px] left-0 right-0 h-[1px] overflow-hidden z-20 hidden lg:block">
+      <div class="beam-h" style="animation: beam-h 6s infinite reverse;"></div>
+    </div>
+    
+    <div class="flex flex-col bg-white w-full h-full p-6 lg:p-7 relative shadow-lg shadow-slate-200/50 justify-between border border-slate-100 rounded-lg">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-[#3DB5B4] mb-1">
+            <span class="iconify w-4 h-4" data-icon="solar:ruler-pen-linear"></span>
+            <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest">Component Specimen</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#124A6E]">Interactive Preview Card</h3>
+        </div>
+        <span class="text-xs font-mono-code bg-emerald-50 text-emerald-600 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">READY</span>
+      </div>
+
+      <div class="my-4 border-l-2 border-[#3DB5B4] pl-3.5 py-1">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Card modular responsivo com suporte a estados hover, badges dinâmicos e paleta tricolor.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-auto">
+        <div class="flex gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#3DB5B4]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#124A6E]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#8BA3B5]"></span>
+        </div>
+        <a href="#components" class="text-xs font-bold uppercase tracking-wider text-[#3DB5B4] hover:text-[#124A6E] transition-colors flex items-center gap-1">
+          Ver Especificações
+          <span class="iconify w-3.5 h-3.5" data-icon="solar:alt-arrow-right-linear"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 1) TIPOGRAFIA COMPLETA -->
+<!-- ========================================== -->
+<section id="typography" class="ds-section">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">01 / Sistema de Tipografia</span>
+    
+    <div class="mb-10 max-w-3xl">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight mb-4">
+        Escala Tipográfica & Estratégia de Carregamento
+      </h2>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Utilizamos a <strong class="text-[#124A6E]">Poppins</strong> (Google Fonts) como fonte principal do ecossistema Clinimedic para títulos, subtítulos e textos corridos, garantindo estética moderna e geometria harmoniosa, combinada com a <strong class="text-slate-800 font-mono-code">Space Mono</strong> para dados numéricos e rótulos do sistema.
+      </p>
+    </div>
+
+    <!-- Font Family Cards Spec -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs font-mono-code text-[#3DB5B4] font-bold uppercase mb-2">Primary Font (Headings & Titles)</p>
+        <h3 class="text-2xl font-bold text-[#124A6E] mb-2 font-heading">Poppins</h3>
+        <p class="text-xs text-slate-500 mb-4">Pesos: 300, 400, 500, 600, 700, 800</p>
+        <div class="text-xs font-mono-code bg-white p-2.5 rounded border border-slate-200 text-slate-700">
+          font-family: 'Poppins', sans-serif;
+        </div>
+      </div>
+
+      <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs font-mono-code text-[#3DB5B4] font-bold uppercase mb-2">Body Text Font</p>
+        <h3 class="text-2xl font-normal text-slate-900 mb-2">Poppins</h3>
+        <p class="text-xs text-slate-500 mb-4">Pesos: 300, 400, 500, 600</p>
+        <div class="text-xs font-mono-code bg-white p-2.5 rounded border border-slate-200 text-slate-700">
+          font-family: 'Poppins', sans-serif;
+        </div>
+      </div>
+
+      <div class="p-6 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs font-mono-code text-[#3DB5B4] font-bold uppercase mb-2">Monospace & Code Font</p>
+        <h3 class="text-2xl font-bold text-slate-800 mb-2 font-mono-code">Space Mono</h3>
+        <p class="text-xs text-slate-500 mb-4">Pesos: 400, 700</p>
+        <div class="text-xs font-mono-code bg-white p-2.5 rounded border border-slate-200 text-slate-700">
+          font-family: 'Space Mono', monospace;
+        </div>
+      </div>
+    </div>
+
+    <!-- Scale Specimens Table -->
+    <div class="grid grid-cols-1 gap-8">
+      
+      <!-- H1 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">h1 / Heading 1</span>
+          <p class="text-xs text-slate-400 mt-1">Hero & Páginas Principais</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <h1 class="text-4xl lg:text-[3.5rem] font-bold text-[#124A6E] tracking-tight leading-[1.05]">
+            Excelência Médica Integrada
+          </h1>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 56px (3.5rem)<br/>
+          Weight: 700 (Bold)<br/>
+          Line Height: 1.05<br/>
+          Tracking: -0.02em
+        </div>
+      </div>
+
+      <!-- Transparent Lettering Heading Specimen -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">h1.stroke / Lettering Transparente</span>
+          <p class="text-xs text-slate-400 mt-1">Efeito Especial de Marca</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <h1 class="text-4xl lg:text-[3.5rem] font-extrabold text-stroke-secondary tracking-tight leading-[1.05]">
+            TRANSPARENT TEXT
+          </h1>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          -webkit-text-stroke: 1.5px #124A6E<br/>
+          Color: transparent<br/>
+          Weight: 800 (ExtraBold)
+        </div>
+      </div>
+
+      <!-- H2 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">h2 / Heading 2</span>
+          <p class="text-xs text-slate-400 mt-1">Títulos de Seção</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight leading-[1.1]">
+            Diagnósticos Precisos e Ágeis
+          </h2>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 40px (2.5rem)<br/>
+          Weight: 700 (Bold)<br/>
+          Line Height: 1.1
+        </div>
+      </div>
+
+      <!-- H3 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">h3 / Heading 3</span>
+          <p class="text-xs text-slate-400 mt-1">Subseções e Cards Principais</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <h3 class="text-2xl font-semibold text-[#124A6E] tracking-tight">
+            Prontuário Eletrônico Unificado
+          </h3>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 30px (1.875rem)<br/>
+          Weight: 600 (SemiBold)<br/>
+          Line Height: 1.2
+        </div>
+      </div>
+
+      <!-- H4 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">h4 / Heading 4</span>
+          <p class="text-xs text-slate-400 mt-1">Títulos de Modais e Componentes</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <h4 class="text-xl font-semibold text-slate-900 tracking-tight">
+            Rede de Especialistas Conectada
+          </h4>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 22px (1.375rem)<br/>
+          Weight: 600 (SemiBold)<br/>
+          Line Height: 1.25
+        </div>
+      </div>
+
+      <!-- Body Large -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">body-lg / Texto Destaque</span>
+          <p class="text-xs text-slate-400 mt-1">Introduções e Sumários</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <p class="text-lg text-slate-600 font-normal leading-relaxed">
+            Monitoramos continuamente os indicadores clínicos para garantir que cada paciente receba tratamento personalizado com máxima segurança.
+          </p>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 18px (1.125rem)<br/>
+          Weight: 400 (Regular)<br/>
+          Line Height: 1.625
+        </div>
+      </div>
+
+      <!-- Body Regular -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">body / Texto Corrido</span>
+          <p class="text-xs text-slate-400 mt-1">Parágrafos Padrão</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <p class="text-base text-slate-600 font-normal leading-relaxed">
+            A Clinimedic combina tecnologia de ponta e medicina preventiva para entregar um padrão de atendimento ágil, transparente e seguro.
+          </p>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 16px (1rem)<br/>
+          Weight: 400 (Regular)<br/>
+          Line Height: 1.5
+        </div>
+      </div>
+
+      <!-- Body Small / Helper -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-8 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">body-sm / Helper & Captions</span>
+          <p class="text-xs text-slate-400 mt-1">Legendas e Textos Auxiliares</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <p class="text-sm text-slate-500 leading-snug">
+            * Dados protegidos com criptografia de ponta a ponta conforme as diretrizes da LGPD e certificação HIPAA.
+          </p>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 14px (0.875rem)<br/>
+          Weight: 400 (Regular)<br/>
+          Line Height: 1.4
+        </div>
+      </div>
+
+      <!-- Mono / Label -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 scroll-reveal">
+        <div class="w-full lg:w-1/4">
+          <span class="text-xs font-mono-code text-[#3DB5B4] font-bold">label / Space Mono</span>
+          <p class="text-xs text-slate-400 mt-1">Badges, Rótulos e Métricas</p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <p class="text-xs font-mono-code font-bold tracking-widest text-[#124A6E] uppercase">
+            STATUS DA REDE: OPERACIONAL • 100% ONLINE
+          </p>
+        </div>
+        <div class="w-full lg:w-1/4 text-left lg:text-right font-mono-code text-xs text-slate-500">
+          Size: 12px (0.75rem)<br/>
+          Weight: 700 (Bold)<br/>
+          Text-transform: UPPERCASE
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 2) SISTEMA DE CORES TRICOLOR -->
+<!-- ========================================== -->
+<section id="colors" class="ds-section bg-slate-50/70">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">02 / Palette & Color System</span>
+    
+    <div class="mb-12 max-w-3xl">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight mb-3">
+        Paleta Oficial Clinimedic
+      </h2>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Cores cuidadosamente selecionadas para garantir conformidade com os padrões de acessibilidade WCAG (AA/AAA), transmitindo serenidade, rigor científico e modernidade.
+      </p>
+    </div>
+
+    <!-- Color Group 1: Primary #3DB5B4 -->
+    <div class="mb-14">
+      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+        <div class="flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-[#3DB5B4]"></span>
+          <h3 class="text-xl font-bold text-[#124A6E]">Principal (Teal Médico / Turquesa)</h3>
+        </div>
+        <span class="text-xs font-mono-code text-slate-500">ROLE: PRIMARY / ACCENT / INTERACTION</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <div>
+          <div class="ds-swatch bg-[#f0faf9]"></div>
+          <p class="text-xs font-bold text-slate-900">Teal 50</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#f0faf9</p>
+          <p class="text-[10px] text-slate-400">Background Soft</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#d6f2f1]"></div>
+          <p class="text-xs font-bold text-slate-900">Teal 100</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#d6f2f1</p>
+          <p class="text-[10px] text-slate-400">Bordas / Badges</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#ade4e3]"></div>
+          <p class="text-xs font-bold text-slate-900">Teal 200</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#ade4e3</p>
+          <p class="text-[10px] text-slate-400">Hover Soft</p>
+        </div>
+        <div class="ring-2 ring-[#3DB5B4] ring-offset-2 rounded-lg">
+          <div class="ds-swatch bg-[#3DB5B4]"></div>
+          <p class="text-xs font-bold text-[#124A6E]">Teal 500 (Base)</p>
+          <p class="text-[11px] font-mono-code text-slate-700">#3DB5B4</p>
+          <p class="text-[10px] text-[#3DB5B4] font-bold">RGB(61,181,180)</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#2ca1a0]"></div>
+          <p class="text-xs font-bold text-slate-900">Teal 600</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#2ca1a0</p>
+          <p class="text-[10px] text-slate-400">Primary Hover</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#185a59]"></div>
+          <p class="text-xs font-bold text-slate-900">Teal 900</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#185a59</p>
+          <p class="text-[10px] text-slate-400">Deep Accent</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Group 2: Secondary #124A6E -->
+    <div class="mb-14">
+      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+        <div class="flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-[#124A6E]"></span>
+          <h3 class="text-xl font-bold text-[#124A6E]">Secundária (Azul Profundo Clínico)</h3>
+        </div>
+        <span class="text-xs font-mono-code text-slate-500">ROLE: HEADINGS / BRAND / MAIN CTAS</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <div>
+          <div class="ds-swatch bg-[#f0f6fa]"></div>
+          <p class="text-xs font-bold text-slate-900">Navy 50</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#f0f6fa</p>
+          <p class="text-[10px] text-slate-400">Background</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#d9e8f3]"></div>
+          <p class="text-xs font-bold text-slate-900">Navy 100</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#d9e8f3</p>
+          <p class="text-[10px] text-slate-400">Active Soft</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#b2d3e6]"></div>
+          <p class="text-xs font-bold text-slate-900">Navy 200</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#b2d3e6</p>
+          <p class="text-[10px] text-slate-400">Divider Accent</p>
+        </div>
+        <div class="ring-2 ring-[#124A6E] ring-offset-2 rounded-lg">
+          <div class="ds-swatch bg-[#124A6E]"></div>
+          <p class="text-xs font-bold text-[#124A6E]">Navy 500 (Base)</p>
+          <p class="text-[11px] font-mono-code text-slate-700">#124A6E</p>
+          <p class="text-[10px] text-[#124A6E] font-bold">RGB(18,74,110)</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#0e3c59]"></div>
+          <p class="text-xs font-bold text-slate-900">Navy 600</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#0e3c59</p>
+          <p class="text-[10px] text-slate-400">Button Hover</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#051826]"></div>
+          <p class="text-xs font-bold text-slate-900">Navy 900</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#051826</p>
+          <p class="text-[10px] text-slate-400">High Contrast</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Group 3: Tertiary #8BA3B5 -->
+    <div class="mb-14">
+      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+        <div class="flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-[#8BA3B5]"></span>
+          <h3 class="text-xl font-bold text-[#124A6E]">Terciária (Cinza Azulado Múltiplo)</h3>
+        </div>
+        <span class="text-xs font-mono-code text-slate-500">ROLE: NEUTRAL MUTED / BORDERS / LABELS</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div>
+          <div class="ds-swatch bg-[#eaf0f4]"></div>
+          <p class="text-xs font-bold text-slate-900">Slate 100</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#eaf0f4</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#d1dce4]"></div>
+          <p class="text-xs font-bold text-slate-900">Slate 200</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#d1dce4</p>
+        </div>
+        <div class="ring-2 ring-[#8BA3B5] ring-offset-2 rounded-lg">
+          <div class="ds-swatch bg-[#8BA3B5]"></div>
+          <p class="text-xs font-bold text-[#124A6E]">Slate 500 (Base)</p>
+          <p class="text-[11px] font-mono-code text-slate-700">#8BA3B5</p>
+        </div>
+        <div>
+          <div class="ds-swatch bg-[#61788a]"></div>
+          <p class="text-xs font-bold text-slate-900">Slate 700</p>
+          <p class="text-[11px] font-mono-code text-slate-500">#61788a</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contrast & Context Matrix Table -->
+    <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+      <h4 class="text-base font-bold text-[#124A6E] mb-4">Matriz de Uso Contextual & Acessibilidade WCAG</h4>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-50 text-[#124A6E] font-mono-code uppercase border-b border-slate-200">
+            <tr>
+              <th class="p-3">Cor / Token</th>
+              <th class="p-3">Hex / RGB</th>
+              <th class="p-3">Uso Recomendado</th>
+              <th class="p-3">Superfície Destaque</th>
+              <th class="p-3">Rating WCAG</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="p-3 font-bold text-[#124A6E]">Secondary (#124A6E)</td>
+              <td class="p-3 font-mono-code">#124A6E / rgb(18,74,110)</td>
+              <td class="p-3">Títulos h1-h4, Botões primários, Navbars</td>
+              <td class="p-3">Fundo Branco / Light Slate</td>
+              <td class="p-3"><span class="bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded">AAA (9.2:1)</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#3DB5B4]">Primary (#3DB5B4)</td>
+              <td class="p-3 font-mono-code">#3DB5B4 / rgb(61,181,180)</td>
+              <td class="p-3">Ícones, Links, Badges, Highlights, Gradients</td>
+              <td class="p-3">Fundo Branco / Deep Navy</td>
+              <td class="p-3"><span class="bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded">AA (4.8:1)</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#61788a]">Tertiary (#8BA3B5)</td>
+              <td class="p-3 font-mono-code">#8BA3B5 / rgb(139,163,181)</td>
+              <td class="p-3">Bordas, Linhas de Grid, Subtítulos, Watermarks</td>
+              <td class="p-3">Fundo Branco / Surface Soft</td>
+              <td class="p-3"><span class="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded">AA Pass</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 3) COMPONENTES DE UI & ESPECIFICAÇÕES -->
+<!-- ========================================== -->
+<section id="components" class="ds-section">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">03 / Component Library Spec</span>
+    
+    <div class="mb-12 max-w-3xl">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight mb-3">
+        Biblioteca Interativa de Componentes
+      </h2>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Todos os componentes abaixo foram testados para responsividade, transições fluidas e compatibilidade total com o ecossistema Clinimedic.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      
+      <!-- Buttons Spec Specimen -->
+      <div class="bg-slate-50/70 p-7 rounded-xl border border-slate-200 space-y-6">
+        <h3 class="text-lg font-bold text-[#124A6E] border-b border-slate-200 pb-3 flex items-center gap-2">
+          <span class="iconify text-[#3DB5B4]" data-icon="solar:cursor-square-bold"></span>
+          Botões & Ações Interativas
+        </h3>
+
+        <!-- Primary CTA -->
+        <div class="flex items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-100 shadow-2xs">
+          <button class="btn-shimmer flex items-center gap-2.5 bg-[#124A6E] hover:bg-[#3DB5B4] text-white text-xs font-semibold uppercase tracking-wider py-3 px-6 rounded-full transition-all shadow-md shadow-[#124A6E]/15">
+            <span class="iconify w-4 h-4" data-icon="solar:calendar-add-linear"></span>
+            Agendar Consulta
+          </button>
+          <span class="text-xs font-mono-code text-slate-400">Primary CTA</span>
+        </div>
+
+        <!-- Secondary Pill -->
+        <div class="flex items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-100 shadow-2xs">
+          <button class="group flex items-center gap-3 pl-5 pr-2 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all shadow-sm">
+            <span class="text-xs font-semibold text-[#124A6E]">Buscar Especialista</span>
+            <div class="w-8 h-8 bg-[#3DB5B4]/10 rounded-full flex items-center justify-center text-[#3DB5B4] group-hover:bg-[#3DB5B4] group-hover:text-white transition-colors">
+              <span class="iconify w-4 h-4" data-icon="solar:arrow-right-linear"></span>
+            </div>
+          </button>
+          <span class="text-xs font-mono-code text-slate-400">Secondary Pill</span>
+        </div>
+
+        <!-- Ghost / Outline -->
+        <div class="flex items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-100 shadow-2xs">
+          <button class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#124A6E] border border-[#124A6E] py-2.5 px-5 rounded-full hover:bg-[#124A6E] hover:text-white transition-all">
+            Ver Prontuário
+          </button>
+          <span class="text-xs font-mono-code text-slate-400">Outline / Ghost</span>
+        </div>
+
+        <!-- Glow Pulse Button -->
+        <div class="flex items-center justify-between gap-4 bg-white p-4 rounded-lg border border-slate-100 shadow-2xs">
+          <button class="animate-pulse-glow flex items-center gap-2 bg-[#3DB5B4] text-white text-xs font-bold uppercase tracking-wider py-2.5 px-5 rounded-full transition-all">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            Emergência 24h
+          </button>
+          <span class="text-xs font-mono-code text-slate-400">Glow Pulse</span>
+        </div>
+      </div>
+
+      <!-- Inputs & Controls Spec Specimen -->
+      <div class="bg-slate-50/70 p-7 rounded-xl border border-slate-200 space-y-6">
+        <h3 class="text-lg font-bold text-[#124A6E] border-b border-slate-200 pb-3 flex items-center gap-2">
+          <span class="iconify text-[#3DB5B4]" data-icon="solar:pen-new-square-bold"></span>
+          Inputs & Controles de Formulário
+        </h3>
+
+        <!-- Text Input with Icon -->
+        <div class="bg-white p-4 rounded-lg border border-slate-100 shadow-2xs space-y-1.5">
+          <label class="text-xs font-semibold text-[#124A6E]">Nome do Paciente</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 iconify w-4 h-4" data-icon="solar:user-linear"></span>
+            <input type="text" placeholder="Digite o nome completo" class="w-full pl-10 pr-4 py-2.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:border-[#3DB5B4] focus:ring-2 focus:ring-[#3DB5B4]/20 transition-all"/>
+          </div>
+        </div>
+
+        <!-- Select Dropdown -->
+        <div class="bg-white p-4 rounded-lg border border-slate-100 shadow-2xs space-y-1.5">
+          <label class="text-xs font-semibold text-[#124A6E]">Especialidade Médica</label>
+          <select class="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#3DB5B4] focus:ring-2 focus:ring-[#3DB5B4]/20 transition-all text-slate-700">
+            <option>Cardiologia Clínica</option>
+            <option>Odontologia Integrativa</option>
+            <option>Dermatologia</option>
+            <option>Pediatria</option>
+          </select>
+        </div>
+
+        <!-- Checkbox & Switch Toggles -->
+        <div class="bg-white p-4 rounded-lg border border-slate-100 shadow-2xs flex items-center justify-between">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 text-[#3DB5B4] rounded border-slate-300 focus:ring-[#3DB5B4]"/>
+            <span class="text-xs font-medium text-slate-700">Notificar por SMS e WhatsApp</span>
+          </label>
+          <span class="text-xs font-mono-code text-slate-400">Checkbox</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Cards Specimen Grid -->
+    <div class="mb-16">
+      <h3 class="text-xl font-bold text-[#124A6E] border-b border-slate-200 pb-3 mb-6 flex items-center gap-2">
+        <span class="iconify text-[#3DB5B4]" data-icon="solar:widget-bold"></span>
+        Cards, Bento Grids & Contêineres
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Bento Card 1 -->
+        <div class="group hover:bg-white transition-all duration-300 flex flex-col border-slate-200 border rounded-lg p-7 bg-white/60 backdrop-blur-sm justify-between shadow-sm hover:shadow-md hover:border-[#3DB5B4]">
+          <div class="h-12 w-12 bg-[#3DB5B4]/15 rounded-lg flex items-center justify-center text-[#3DB5B4] mb-6">
+            <span class="iconify w-6 h-6" data-icon="solar:stethoscope-linear"></span>
+          </div>
+          <div>
+            <h4 class="text-lg font-bold text-[#124A6E] mb-2">Consulta Prévia</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Avaliação de saúde completa com triagem digital automatizada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Card 2 -->
+        <div class="group hover:bg-white transition-all duration-300 flex flex-col border-slate-200 border rounded-lg p-7 bg-white/60 backdrop-blur-sm justify-between shadow-sm hover:shadow-md hover:border-[#124A6E]">
+          <div class="h-12 w-12 bg-[#124A6E]/10 rounded-lg flex items-center justify-center text-[#124A6E] mb-6">
+            <span class="iconify w-6 h-6" data-icon="solar:graph-up-linear"></span>
+          </div>
+          <div>
+            <h4 class="text-lg font-bold text-[#124A6E] mb-2">Métricas de Performance</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Redução de 40% no tempo de espera com agendamento inteligente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Review Card 3 -->
+        <div class="bg-white p-7 rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-all">
+          <div class="flex gap-1 text-amber-400 mb-3">
+            <span class="iconify w-4 h-4" data-icon="solar:star-bold"></span>
+            <span class="iconify w-4 h-4" data-icon="solar:star-bold"></span>
+            <span class="iconify w-4 h-4" data-icon="solar:star-bold"></span>
+            <span class="iconify w-4 h-4" data-icon="solar:star-bold"></span>
+            <span class="iconify w-4 h-4" data-icon="solar:star-bold"></span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed mb-4 italic">
+            "A agilidade no atendimento e a facilidade do prontuário digital superaram nossas expectativas."
+          </p>
+          <div class="flex items-center gap-3 border-t border-slate-100 pt-3">
+            <div class="w-7 h-7 rounded-full bg-[#124A6E] text-white flex items-center justify-center text-xs font-bold">
+              DR
+            </div>
+            <span class="text-xs font-bold text-[#124A6E]">Dra. Camila Ribeiro</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Badges & Tooltips Specimen -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 space-y-4">
+        <h4 class="text-sm font-bold text-[#124A6E] border-b border-slate-200 pb-2">Badges & Indicadores de Status</h4>
+        
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono-code font-bold uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Sistema Ativo
+          </span>
+
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3DB5B4]/10 border border-[#3DB5B4]/30 text-[#124A6E] text-[10px] font-mono-code font-bold uppercase">
+            Clinimedic v1.0
+          </span>
+
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#124A6E] text-white text-[10px] font-mono-code font-bold">
+            HIPAA COMPLIANT
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 space-y-4">
+        <h4 class="text-sm font-bold text-[#124A6E] border-b border-slate-200 pb-2">Tooltips Interativos (Hover Me)</h4>
+        
+        <div class="flex items-center gap-6 pt-2">
+          <div class="tooltip-trigger">
+            <button class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-semibold text-[#124A6E] shadow-2xs">
+              Passe o mouse (Top)
+            </button>
+            <div class="tooltip-box absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-[#124A6E] text-white text-[10px] font-mono-code px-3 py-1.5 rounded shadow-md whitespace-nowrap">
+              Informação Auxiliar Clínica
+            </div>
+          </div>
+
+          <div class="tooltip-trigger">
+            <button class="px-4 py-2 bg-white border border-slate-200 rounded text-xs font-semibold text-[#3DB5B4] shadow-2xs">
+              Passe o mouse (Bottom)
+            </button>
+            <div class="tooltip-box absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#3DB5B4] text-white text-[10px] font-mono-code px-3 py-1.5 rounded shadow-md whitespace-nowrap">
+              Dica de Atalho
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 4) BIBLIOTECA DE ÍCONES (SOLAR & LUCIDE) -->
+<!-- ========================================== -->
+<section id="icons" class="ds-section bg-slate-50/70">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">04 / Icon System</span>
+    
+    <div class="mb-10 max-w-3xl">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight mb-3">
+        Iconografia Médica Solar & Lucide
+      </h2>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Conjunto padronizado de ícones vetoriais com traço uniforme de 1.5px, perfeitamente alinhados ao grid de 24px.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+      
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:add-square-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">add-square</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:stethoscope-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">stethoscope</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:heart-pulse-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">heart-pulse</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:shield-check-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">shield-check</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:calendar-add-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">calendar-add</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:user-check-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">user-check</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:graph-up-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">graph-up</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:medical-kit-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">medical-kit</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:chat-round-dots-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">chat-dots</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:document-text-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">document</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#3DB5B4]" data-icon="solar:arrow-right-linear"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">arrow-right</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg border border-slate-200 flex flex-col items-center gap-2 hover:border-[#3DB5B4] transition-all">
+        <span class="iconify w-7 h-7 text-[#124A6E]" data-icon="solar:check-circle-bold"></span>
+        <span class="text-[10px] font-mono-code text-slate-500">check-circle</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 5) ANIMAÇÕES & EFEITOS VISUAIS -->
+<!-- ========================================== -->
+<section id="motion" class="ds-section">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">05 / Motion & FX Spec</span>
+    
+    <div class="mb-10 max-w-3xl">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#124A6E] tracking-tight mb-3">
+        Animações & Efeitos de Transição
+      </h2>
+      <p class="text-base text-slate-600 leading-relaxed">
+        Demonstração ao vivo dos feixes de luz, revelação suave no scroll e efeitos de brilho/glow aplicados às superfícies.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Reveal Up Demo -->
+      <div class="p-6 border border-slate-200 rounded-lg bg-white shadow-2xs">
+        <h4 class="text-sm font-bold text-[#124A6E] mb-3">Reveal-Up Animation</h4>
+        <div class="bg-slate-50 p-6 rounded text-center overflow-hidden">
+          <div class="animate-reveal bg-white border border border-slate-200 p-4 rounded-md shadow-xs text-xs font-mono-code text-[#3DB5B4] font-bold">
+            clip-path + translateY(24px)
+          </div>
+        </div>
+      </div>
+
+      <!-- Beam H/V Demo -->
+      <div class="p-6 border border-slate-200 rounded-lg bg-white shadow-2xs">
+        <h4 class="text-sm font-bold text-[#124A6E] mb-3">Feixe de Luz Animado (Beam)</h4>
+        <div class="bg-[#124A6E] h-28 relative overflow-hidden rounded-md flex items-center justify-center">
+          <div class="beam-h" style="animation: beam-h 2.5s infinite; top: 50%;"></div>
+          <span class="text-xs font-mono-code text-white/80 z-20">Beam H (Turquesa #3DB5B4)</span>
+        </div>
+      </div>
+
+      <!-- Shimmer Glow Demo -->
+      <div class="p-6 border border-slate-200 rounded-lg bg-white shadow-2xs">
+        <h4 class="text-sm font-bold text-[#124A6E] mb-3">Shimmer & Pulse Glow</h4>
+        <div class="bg-slate-50 p-6 rounded flex items-center justify-center">
+          <button class="btn-shimmer animate-pulse-glow px-6 py-2.5 bg-[#3DB5B4] text-white text-xs font-bold uppercase rounded-full">
+            Interactive Glow Button
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 6) MÓDULO DEMO VIVO DE GESTÃO MÉDICA -->
+<!-- ========================================== -->
+<section id="demo" class="ds-section bg-slate-50/80 overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+    <span class="ds-label">06 / Live Demo Module</span>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
+      <div class="scroll-reveal">
+        <h2 class="text-3xl lg:text-5xl font-bold text-[#124A6E] tracking-tight leading-[1.05] mb-4">
+          Painel Analítico de Saúde
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed mb-6">
+          Exemplo real de aplicação do Design System Clinimedic em um gráfico interativo de acompanhamento de pacientes com paleta tricolor.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-white p-4 rounded-lg border border-slate-200">
+            <p class="text-3xl font-bold text-[#3DB5B4]">99.8%</p>
+            <p class="text-xs text-slate-500 mt-1">Precisão no Prontuário</p>
+          </div>
+          <div class="bg-white p-4 rounded-lg border border-slate-200">
+            <p class="text-3xl font-bold text-[#124A6E]">12 min</p>
+            <p class="text-xs text-slate-500 mt-1">Tempo Médio de Atendimento</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Specimen Card -->
+      <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-md scroll-reveal delay-200">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-base font-bold text-[#124A6E]">Fluxo de Atendimentos Clínicos</h3>
+            <p class="text-[10px] font-mono-code text-slate-400">RELATÓRIO MENSAL 2026</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#3DB5B4]"></span>
+            <span class="text-xs text-slate-600 font-bold">Clinimedic</span>
+          </div>
+        </div>
+
+        <div class="w-full h-[280px]">
+          <canvas id="clinimedicChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 bg-white text-center border-t border-slate-200">
+  <div class="max-w-[1600px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <img src="Clinimedic-horizontal.svg" alt="CLINIMEDIC" class="h-7 w-auto" />
+      <span class="text-xs font-bold text-[#124A6E]">Design System v1.0</span>
+    </div>
+    <p class="text-xs text-slate-400 font-mono-code">
+      Desenvolvido com precisão técnica • #3DB5B4 | #124A6E | #8BA3B5
+    </p>
+  </div>
+</footer>
+
+<!-- Interactive Modal Specimen -->
+<div id="demo-modal" class="fixed inset-0 z-[200] bg-[#124A6E]/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-reveal">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+      <h3 class="text-lg font-bold text-[#124A6E]">Modal de Agendamento</h3>
+      <button onclick="document.getElementById('demo-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">
+        <span class="iconify w-5 h-5" data-icon="solar:close-circle-bold"></span>
+      </button>
+    </div>
+    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+      Componente de diálogo modal responsivo com backdrop-blur e animação scale-in.
+    </p>
+    <div class="flex justify-end gap-3 pt-2">
+      <button onclick="document.getElementById('demo-modal').classList.add('hidden')" class="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 rounded-full">
+        Cancelar
+      </button>
+      <button onclick="document.getElementById('demo-modal').classList.add('hidden')" class="btn-shimmer px-5 py-2 bg-[#124A6E] text-white text-xs font-bold rounded-full hover:bg-[#3DB5B4] transition-all">
+        Confirmar Ação
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts de Observador de Scroll e Gráficos -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Lucide icons setup
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Scroll Reveal Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Chart.js Clinimedic Setup
+    const canvas = document.getElementById('clinimedicChart');
+    if (canvas && window.Chart) {
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+      gradient.addColorStop(0, 'rgba(61, 181, 180, 0.35)');
+      gradient.addColorStop(1, 'rgba(61, 181, 180, 0.0)');
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+          datasets: [{
+            label: 'Atendimentos',
+            data: [120, 190, 300, 480, 620, 750],
+            borderColor: '#3DB5B4',
+            borderWidth: 3,
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#124A6E',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { grid: { color: 'rgba(18, 74, 110, 0.05)' } }
+          }
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+/*
+ * YouTube (material-icons/YouTube@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "https://framerusercontent.com/modules/PKJZhn9SZ57WDaMD4MBg/Y76Op0sv503PIxYW11bP/YouTube.js"
+export { default } from "https://framerusercontent.com/modules/PKJZhn9SZ57WDaMD4MBg/Y76Op0sv503PIxYW11bP/YouTube.js"
