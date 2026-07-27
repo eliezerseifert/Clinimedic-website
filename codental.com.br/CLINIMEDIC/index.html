@@ -570,6 +570,1216 @@
             margin-top: auto;
         }
 
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 6rem 0 10rem 0;
+            background: linear-gradient(180deg, #ffffff 0%, rgba(61, 181, 180, 0.04) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 6rem;
+            transform: rotate(-1.5deg) scale(1.02);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: scroll-left 45s linear infinite;
+        }
+
+        .marquee-track.reverse {
+            animation: scroll-right 50s linear infinite;
+        }
+
+        .testimonial-pill {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #ffffff;
+            padding: 0.75rem 1.5rem 0.75rem 0.75rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 30px -10px rgba(18, 74, 110, 0.08);
+            border: 1px solid rgba(18, 74, 110, 0.04);
+            white-space: nowrap;
+            transition: transform 0.3s var(--ease-premium), box-shadow 0.3s ease;
+        }
+
+        .testimonial-pill:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 15px 40px -10px rgba(18, 74, 110, 0.15);
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            font-weight: 500;
+        }
+
+        .testimonial-quote {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            opacity: 0.4;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .testimonials-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--color-secondary);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .testimonials-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .ratings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .rating-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(18, 74, 110, 0.06);
+            box-shadow: 0 15px 40px -15px rgba(18, 74, 110, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s var(--ease-premium), border-color 0.4s ease;
+        }
+
+        .rating-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(61, 181, 180, 0.25);
+            box-shadow: 0 20px 50px -15px rgba(18, 74, 110, 0.1);
+        }
+
+        .rating-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-score {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--color-secondary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.2rem;
+        }
+
+        .rating-score span {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .rating-stars {
+            color: #FBBF24;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+
+        .loved-by {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .loved-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+
+        .avatar-group {
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-group img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            object-fit: cover;
+            margin-left: -15px;
+            box-shadow: 0 4px 12px rgba(18, 74, 110, 0.15);
+            transition: transform 0.3s var(--ease-premium), z-index 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-group img:first-child {
+            margin-left: 0;
+        }
+
+        .avatar-group img:hover {
+            transform: translateY(-8px) scale(1.15);
+            z-index: 20;
+        }
+
+        /* App Section */
+        .app-section {
+            padding: 8rem 0;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 5rem auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--color-secondary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .app-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        .justify-center { justify-content: center; }
+
+        .app-visual-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            height: 650px;
+            background-color: #0F172A;
+            border-radius: 44px;
+            padding: 12px;
+            position: relative;
+            box-shadow: 
+                0 30px 60px -15px rgba(18, 74, 110, 0.3),
+                inset 0 0 0 2px #334155,
+                inset 0 0 0 6px #0F172A;
+            z-index: 10;
+            animation: float-phone 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 28px;
+            background-color: #0F172A;
+            border-radius: 0 0 16px 16px;
+            z-index: 20;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-ui {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+        }
+
+        .app-info-card {
+            position: absolute;
+            background: rgba(61, 181, 180, 0.08);
+            padding: 2.5rem;
+            width: 340px;
+            z-index: 5;
+            box-shadow: 0 20px 40px -15px rgba(18, 74, 110, 0.05);
+            transition: transform 0.4s var(--ease-premium);
+        }
+
+        .app-info-card:hover {
+            z-index: 15;
+        }
+
+        .app-info-card.left {
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 40px 40px 8px 40px;
+        }
+        
+        .app-info-card.left:hover {
+            transform: translateY(calc(-50% - 5px));
+        }
+
+        .app-info-card.right {
+            right: -20px;
+            bottom: 60px;
+            border-radius: 40px 40px 40px 8px;
+            background: rgba(18, 74, 110, 0.05);
+        }
+        
+        .app-info-card.right:hover {
+            transform: translateY(-5px);
+        }
+
+        .app-info-card h3 {
+            font-size: 1.3rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @keyframes float-phone {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Diferenciais Section */
+        .diferenciais-section {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+            position: relative;
+        }
+        
+        .diferenciais-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem auto;
+        }
+
+        .diferenciais-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--color-secondary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .diferenciais-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .diferencial-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px -10px rgba(18, 74, 110, 0.05);
+            transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium);
+        }
+
+        .diferencial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(18, 74, 110, 0.12);
+        }
+
+        .diferencial-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(43, 179, 177, 0.15); /* Light tint of primary */
+            color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 2rem auto;
+        }
+
+        .diferencial-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .diferencial-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Security Section */
+        .security-section {
+            padding: 8rem 0;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .security-content {
+            padding-right: 2rem;
+        }
+
+        .security-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .security-content h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--color-primary); 
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .security-content .divider {
+            width: 48px;
+            height: 4px;
+            background-color: #cbd5e1;
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        .security-content h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .security-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .security-visual {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .security-dashboard {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(18, 74, 110, 0.15), 0 0 0 1px rgba(18, 74, 110, 0.05);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .security-dashboard:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .window-header {
+            background: #f8fafc;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .window-header .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #f59e0b; }
+        .dot.green { background: #10b981; }
+
+        .window-logo {
+            font-weight: 700;
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .window-logo i { color: var(--color-primary); }
+
+        .dashboard-body {
+            padding: 2rem 2.5rem;
+        }
+
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dash-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .dashboard-title h4 {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .status-success {
+            font-size: 0.85rem;
+            color: #10b981;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-success i { font-size: 0.5rem; }
+
+        .security-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+            will-change: transform, opacity;
+        }
+
+        .security-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 10px -2px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+
+        .item-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1.25rem;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .bg-green { background: var(--color-primary); }
+        .bg-blue { background: var(--color-secondary); }
+        .bg-purple { background: var(--color-complementary-1); }
+        .bg-orange { background: var(--color-accent); }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-info h5 {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .item-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .item-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .item-status i { font-size: 0.4rem; }
+
+        .status-green {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .progress-container {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: var(--color-primary);
+            border-radius: 4px;
+            transform-origin: left;
+            animation: fill-progress 2s ease-out forwards;
+        }
+
+        @keyframes fill-progress {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: #ffffff;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 20;
+        }
+
+        .badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .badge-icon.green { background: var(--color-primary); }
+        .badge-icon.teal { background: var(--color-secondary); }
+
+        .badge-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-text strong {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .badge-text span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .badge-top-right {
+            top: -15px;
+            right: -25px;
+            animation: float-badge 5s ease-in-out infinite;
+        }
+
+        .badge-bottom-left {
+            bottom: 5px;
+            left: -40px;
+            animation: float-badge 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 8rem 0;
+            background-color: #f8fafc;
+        }
+
+        .pricing-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem auto;
+        }
+
+        .pricing-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--color-secondary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pricing-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center; 
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 40px -10px rgba(18, 74, 110, 0.05);
+            transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(18, 74, 110, 0.12);
+        }
+
+        .pricing-card.popular {
+            background: var(--color-secondary);
+            color: #ffffff;
+            border: none;
+            padding: 4rem 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(18, 74, 110, 0.25);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary);
+            color: #ffffff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(43, 179, 177, 0.4);
+        }
+
+        .plan-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--color-secondary);
+        }
+
+        .pricing-card.popular .plan-name {
+            color: #ffffff;
+        }
+
+        .plan-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .pricing-card.popular .plan-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .plan-price {
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .plan-price .currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        .plan-price .amount {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .plan-price .period {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-left: 0.25rem;
+            font-weight: 500;
+        }
+
+        .pricing-card.popular .plan-price .period {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .plan-btn {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .pricing-card .btn-outline {
+            border-color: #cbd5e1;
+            color: var(--color-secondary);
+        }
+        
+        .pricing-card .btn-outline:hover {
+            border-color: var(--color-secondary);
+            background: var(--color-secondary);
+            color: #ffffff;
+        }
+
+        .pricing-card.popular .btn-primary {
+            background: var(--color-primary);
+            color: #ffffff;
+        }
+        
+        .pricing-card.popular .btn-primary:hover {
+            background: #239b99;
+            transform: translateY(-2px);
+        }
+
+        .plan-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: var(--color-secondary);
+            font-weight: 500;
+        }
+
+        .pricing-card.popular .plan-features li {
+            color: #ffffff;
+        }
+
+        .plan-features li i {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .pricing-card.popular .plan-features li i {
+            color: #ffffff;
+        }
+
+        .plan-features li.disabled {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        .pricing-card.popular .plan-features li.disabled {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .plan-features li.disabled i {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .pricing-card.popular .plan-features li.disabled i {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 2rem 0 8rem 0;
+        }
+
+        .cta-card {
+            background-color: var(--color-secondary);
+            border-radius: 40px;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 30px 60px -15px rgba(18, 74, 110, 0.35);
+        }
+
+        /* Light beam effect */
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 30%,
+                rgba(43, 179, 177, 0.5) 45%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 65%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .cta-avatars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-avatars img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            margin-left: -15px;
+            object-fit: cover;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            transition: transform 0.3s var(--ease-premium);
+        }
+
+        .cta-avatars img:first-child {
+            margin-left: 0;
+        }
+
+        .cta-avatars img:hover {
+            transform: translateY(-5px) scale(1.1);
+            z-index: 10;
+        }
+
+        .cta-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2.25rem, 4vw, 3.5rem);
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-white {
+            background: #ffffff;
+            color: var(--color-secondary);
+            font-weight: 700;
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            color: var(--color-primary);
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 6rem 0 2rem 0;
+            color: var(--color-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .brand-col p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            max-width: 320px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(43, 179, 177, 0.1);
+            color: var(--color-primary);
+            border-radius: 50%;
+            transition: all 0.3s var(--ease-premium);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(43, 179, 177, 0.3);
+        }
+
+        .footer-col h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-col ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--color-primary);
+            transform: translateX(4px);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .cert-badge {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: default;
+        }
+
+        .cert-badge:hover {
+            transform: translateY(-2px);
+            border-color: var(--color-primary);
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(43, 179, 177, 0.15);
+        }
+
+        .cert-badge i {
+            color: var(--color-primary);
+            font-size: 1.4rem;
+        }
+
+        .cert-badge span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
         /* Media Queries */
         @media (max-width: 1024px) {
             .nav-menu { display: none; }
@@ -578,6 +1788,34 @@
             .hero-content { width: 55%; }
             .features-grid { grid-template-columns: 1fr; }
             .feature-image-wrapper { height: 280px; }
+            .ratings-grid { grid-template-columns: repeat(2, 1fr); }
+            .app-info-card.left { left: 0; }
+            .app-info-card.right { right: 0; }
+            .diferenciais-grid { grid-template-columns: repeat(2, 1fr); }
+            .security-grid { grid-template-columns: 1fr; gap: 5rem; }
+            .security-content { padding-right: 0; text-align: center; }
+            .security-content .divider { margin-left: auto; margin-right: auto; }
+            .security-icon { margin: 0 auto 2rem auto; }
+            .badge-bottom-left { left: 10px; bottom: -20px; }
+            .badge-top-right { right: 10px; }
+            
+            .pricing-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .pricing-card.popular {
+                transform: scale(1);
+                padding: 3rem 2.5rem;
+            }
+            .pricing-card.popular:hover { transform: translateY(-8px); }
+            .plan-desc { min-height: auto; }
+            
+            .cta-card {
+                padding: 4rem 1.5rem;
+                border-radius: 32px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3.5rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -617,6 +1855,43 @@
                 top: 0;
                 transform: none;
                 margin-top: 2rem;
+            }
+            .ratings-grid { grid-template-columns: 1fr; }
+            .avatar-group img { width: 40px; height: 40px; margin-left: -10px; }
+            
+            .app-visual-container {
+                flex-direction: column;
+                gap: 2.5rem;
+            }
+            .app-info-card {
+                position: relative;
+                width: 100%;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                bottom: auto !important;
+                transform: none !important;
+                border-radius: 24px !important;
+            }
+            .phone-mockup {
+                width: 100%;
+                max-width: 320px;
+                height: 600px;
+                margin: 0 auto;
+            }
+            .diferenciais-grid { grid-template-columns: 1fr; }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
@@ -770,7 +2045,579 @@
                 </div>
             </div>
         </section>
+
+        <!-- Testimonials Section -->
+        <section id="depoimentos" class="testimonials-section">
+            
+            <!-- Infinite Marquee -->
+            <div class="marquee-container">
+                <!-- Track 1 -->
+                <div class="marquee-track">
+                    <!-- Original Set -->
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=1" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">O CLINIMEDIC otimizou o tempo da minha equipe!</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=5" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Facilitou muito a rotina da clínica.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=9" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Fácil de usar, intuitivo, atendeu expectativas.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=12" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">A equipe que nos atende é pronta e rápida!</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <!-- Duplicated Set for Seamless Loop -->
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=1" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">O CLINIMEDIC otimizou o tempo da minha equipe!</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=5" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Facilitou muito a rotina da clínica.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=9" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Fácil de usar, intuitivo, atendeu expectativas.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=12" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">A equipe que nos atende é pronta e rápida!</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                </div>
+                
+                <!-- Track 2 (Reverse) -->
+                <div class="marquee-track reverse">
+                    <!-- Original Set -->
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=20" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Super intuitivo e de fácil navegação.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=25" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">O sistema de receita digital é impecável.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=32" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Nunca mais tivemos furos na agenda médica.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=40" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Prontuário extremamente seguro e rápido.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <!-- Duplicated Set for Seamless Loop -->
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=20" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Super intuitivo e de fácil navegação.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=25" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">O sistema de receita digital é impecável.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=32" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Nunca mais tivemos furos na agenda médica.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                    <div class="testimonial-pill">
+                        <img src="https://i.pravatar.cc/100?img=40" class="testimonial-avatar" alt="Usuário">
+                        <span class="testimonial-text">Prontuário extremamente seguro e rápido.</span>
+                        <i class="fa-solid fa-quote-right testimonial-quote"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="testimonials-header scroll-anim">
+                    <h2>Quem usa, recomenda</h2>
+                    <p>Satisfação real, comprovada por avaliações públicas.</p>
+                </div>
+
+                <div class="ratings-grid">
+                    <!-- Google -->
+                    <div class="rating-card scroll-anim">
+                        <div class="rating-logo">
+                            <i class="fa-brands fa-google" style="color: #4285F4"></i> Google
+                        </div>
+                        <div class="rating-score">5<span>/5</span></div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="rating-desc">+300 avaliações no Google</p>
+                    </div>
+
+                    <!-- ReclameAQUI -->
+                    <div class="rating-card scroll-anim" style="transition-delay: 0.1s;">
+                        <div class="rating-logo">
+                            <span style="color: #4CAF50; font-weight: 800;">Reclame</span><span style="color: #2196F3; font-weight: 800; margin-left: -2px;">AQUI</span>
+                        </div>
+                        <div class="rating-score" style="font-size: 2.2rem; margin-top: 0.3rem; margin-bottom: 0.8rem;">6 meses</div>
+                        <p class="rating-desc" style="margin-top: auto;">Sem nenhuma reclamação</p>
+                    </div>
+
+                    <!-- Apps -->
+                    <div class="rating-card scroll-anim" style="transition-delay: 0.2s;">
+                        <div class="rating-logo" style="gap: 1rem;">
+                            <i class="fa-brands fa-google-play" style="color: #34A853"></i>
+                            <i class="fa-brands fa-apple" style="color: #000000"></i>
+                        </div>
+                        <div class="rating-score">4.6<span>/5</span></div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="rating-desc">Média de avaliações no app</p>
+                    </div>
+
+                    <!-- Geral -->
+                    <div class="rating-card scroll-anim" style="transition-delay: 0.3s;">
+                        <div class="rating-logo" style="gap: 0.3rem;">
+                            <i class="fa-solid fa-face-smile" style="color: #FF5A5F"></i>
+                            <i class="fa-solid fa-face-smile" style="color: #FFB400"></i>
+                            <i class="fa-solid fa-face-smile" style="color: #00A699"></i>
+                        </div>
+                        <div class="rating-score">9,8<span>/10</span></div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="rating-desc">Grau de satisfação</p>
+                    </div>
+                </div>
+
+                <div class="loved-by scroll-anim" style="transition-delay: 0.4s;">
+                    <div class="loved-text">Amado por + 20mil clínicas 💙</div>
+                    <div class="avatar-group">
+                        <img src="https://i.pravatar.cc/100?img=41" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=42" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=43" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=44" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=45" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=46" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=47" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=48" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=49" alt="Usuário">
+                        <img src="https://i.pravatar.cc/100?img=50" alt="Usuário">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Section -->
+        <section id="aplicativo" class="app-section">
+            <div class="container">
+                
+                <div class="app-header scroll-anim">
+                    <span class="feature-badge"><i class="fa-solid fa-mobile-screen"></i> APLICATIVO MÉDICO</span>
+                    <h2>Acessível de qualquer lugar</h2>
+                    <p>Um conjunto de recursos incríveis para a gestão do consultório odontológico e médico. Priorizamos a simplicidade, para que o foco esteja naquilo que realmente importa: seus pacientes.</p>
+                    <div class="hero-ctas justify-center mt-4">
+                        <a href="#falar" class="btn btn-outline">Conversar com especialista</a>
+                        <a href="#teste" class="btn btn-primary">Começar de graça</a>
+                    </div>
+                </div>
+
+                <div class="app-visual-container">
+                    <!-- Left Info Card -->
+                    <div class="app-info-card left scroll-anim-left">
+                        <h3>Planeje seu dia</h3>
+                        <p>Navegue facilmente pela sua agenda, veja quantas marcações tem a cada dia, o status das consultas, os compromissos e as horas livres entre uma consulta e outra.</p>
+                    </div>
+
+                    <!-- Phone Mockup -->
+                    <div class="phone-mockup scroll-anim">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <img src="Screenshot 2026-07-27 at 19.37.19.png" alt="App Agenda CLINIMEDIC" class="phone-ui">
+                        </div>
+                    </div>
+
+                    <!-- Right Info Card -->
+                    <div class="app-info-card right scroll-anim-right">
+                        <h3>Prontuário na palma da mão</h3>
+                        <p>Acesse informações, histórico e pagamentos do paciente e anexe fotos direto pelo celular, mantendo tudo organizado em um único prontuário.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Diferenciais Section -->
+        <section id="diferenciais" class="diferenciais-section">
+            <div class="container">
+                <div class="diferenciais-header scroll-anim">
+                    <h2>Nossos diferenciais</h2>
+                    <p>Um bom software não se resume apenas em funcionalidades.</p>
+                </div>
+
+                <div class="diferenciais-grid">
+                    <!-- Card 1 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3>Suporte com pessoas reais</h3>
+                        <p>Valorizamos o contato humano e autenticidade em cada interação. Aqui você sempre fala com pessoas de verdade, dedicadas em tornar sua jornada tecnológica mais fácil e agradável!</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </div>
+                        <h3>Importamos seus dados</h3>
+                        <p>Migramos seus dados e pacientes, seja de outro software ou até mesmo de planilhas, sem custo adicional. Converse com nossa equipe para saber mais.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+                        <h3>Treinamento gratuito</h3>
+                        <p>Sabemos que a adaptação pode ser complicada, por isso, estamos aqui para te apoiar na sua jornada tecnológica. É só agendar e tirar todas as suas dúvidas, sem burocracia!</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </div>
+                        <h3>Não tem fidelidade</h3>
+                        <p>Acreditamos que você deve ficar conosco porque ama nosso sistema, e não por causa de contratos longos, amarras comerciais ou multas rescisórias.</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Segurança para suas informações</h3>
+                        <p>Garantimos a proteção total dos seus dados com criptografia de ponta a ponta e backups diários armazenados de forma segura na nuvem.</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="diferencial-card scroll-anim">
+                        <div class="diferencial-icon">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <h3>Você = nossa inspiração</h3>
+                        <p>Ouvimos nossos clientes ativamente. Novas funcionalidades são lançadas e melhoradas constantemente com base nos seus feedbacks e necessidades do dia a dia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section id="seguranca" class="security-section">
+            <div class="container">
+                <div class="security-grid">
+                    
+                    <!-- Left Text Content -->
+                    <div class="security-content scroll-anim-left">
+                        <div class="security-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <h2>Seguro</h2>
+                        <div class="divider"></div>
+                        <h3>Pode ficar tranquilo: segurança é um dos pilares do nosso trabalho!</h3>
+                        <p>Para que você navegue e armazene suas informações com segurança, o CLINIMEDIC possui proteção de última geração, tanto na parte física, em seus servidores, quanto na parte virtual, em sua interface de acesso.</p>
+                        <p>Todo o tráfego de informações é criptografado, garantindo assim maior segurança na comunicação e armazenamento dos seus dados.</p>
+                        <p>Além de muitos outros recursos de segurança, o CLINIMEDIC conta com backup automático diário em sua base de dados. Caso ocorra algum problema, todas as suas informações serão restauradas sem transtorno algum!</p>
+                    </div>
+
+                    <!-- Right Visual Dashboard -->
+                    <div class="security-visual scroll-anim-right">
+                        
+                        <!-- Floating Badge 1 -->
+                        <div class="floating-badge badge-top-right">
+                            <div class="badge-icon green"><i class="fa-solid fa-shield"></i></div>
+                            <div class="badge-text">
+                                <strong>99.9% uptime</strong>
+                                <span>Disponibilidade garantida</span>
+                            </div>
+                        </div>
+
+                        <!-- Main Dashboard Window -->
+                        <div class="security-dashboard">
+                            <!-- Mac Window Header -->
+                            <div class="window-header">
+                                <div class="dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="window-logo">
+                                    <i class="fa-solid fa-tooth"></i> CLINIMEDIC
+                                </div>
+                            </div>
+                            
+                            <!-- Dashboard Content -->
+                            <div class="dashboard-body">
+                                <div class="dashboard-title">
+                                    <div class="dash-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div>
+                                        <h4>Segurança levada a sério</h4>
+                                        <span class="status-success"><i class="fa-solid fa-circle"></i> Seu sistema está protegido!</span>
+                                    </div>
+                                </div>
+
+                                <div class="security-list">
+                                    <!-- Item 1 -->
+                                    <div class="security-item">
+                                        <div class="item-icon bg-green"><i class="fa-solid fa-lock"></i></div>
+                                        <div class="item-info">
+                                            <h5>Criptografia SSL/TLS</h5>
+                                            <span>Tráfego 100% criptografado</span>
+                                        </div>
+                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Ativo</div>
+                                    </div>
+                                    <!-- Item 2 -->
+                                    <div class="security-item">
+                                        <div class="item-icon bg-blue"><i class="fa-solid fa-server"></i></div>
+                                        <div class="item-info">
+                                            <h5>Servidores Protegidos</h5>
+                                            <span>Infraestrutura física e virtual blindada</span>
+                                        </div>
+                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Online</div>
+                                    </div>
+                                    <!-- Item 3 -->
+                                    <div class="security-item">
+                                        <div class="item-icon bg-purple"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                                        <div class="item-info">
+                                            <h5>Backup Automático Diário</h5>
+                                            <span>Dados restaurados sem transtorno</span>
+                                        </div>
+                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Atualizado</div>
+                                    </div>
+                                    <!-- Item 4 -->
+                                    <div class="security-item">
+                                        <div class="item-icon bg-orange"><i class="fa-solid fa-file-shield"></i></div>
+                                        <div class="item-info">
+                                            <h5>LGPD Compliance</h5>
+                                            <span>Conformidade total com a lei de dados</span>
+                                        </div>
+                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Conforme</div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-container">
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <div class="progress-text">4/4 protegidos</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="floating-badge badge-bottom-left">
+                            <div class="badge-icon teal"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="badge-text">
+                                <strong>Backup diário</strong>
+                                <span>Plano de disaster recovery</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="planos" class="pricing-section">
+            <div class="container">
+                <div class="pricing-header scroll-anim">
+                    <h2>Planos e Preços</h2>
+                    <p>Escolha o plano ideal para o tamanho e a necessidade da sua clínica.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Plan 1: Doutor -->
+                    <div class="pricing-card scroll-anim">
+                        <div class="plan-name">Plano Doutor</div>
+                        <div class="plan-desc">Ideal para profissionais autônomos e consultórios individuais.</div>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="amount">97</span>
+                            <span class="period">/mês</span>
+                        </div>
+                        <a href="#teste" class="btn btn-outline plan-btn">Começar grátis</a>
+                        <div class="plan-features">
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> 1 Profissional de saúde</li>
+                                <li><i class="fa-solid fa-check"></i> Agenda inteligente</li>
+                                <li><i class="fa-solid fa-check"></i> Prontuário eletrônico</li>
+                                <li><i class="fa-solid fa-check"></i> Prescrição digital</li>
+                                <li><i class="fa-solid fa-check"></i> Lembretes por WhatsApp</li>
+                                <li class="disabled"><i class="fa-solid fa-xmark"></i> Controle financeiro avançado</li>
+                                <li class="disabled"><i class="fa-solid fa-xmark"></i> Gestão de estoque</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Plan 2: Clinica (Highlighted) -->
+                    <div class="pricing-card popular scroll-anim">
+                        <div class="popular-badge">Mais escolhido</div>
+                        <div class="plan-name">Clínica</div>
+                        <div class="plan-desc">A solução completa para clínicas em crescimento com equipe.</div>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="amount">197</span>
+                            <span class="period">/mês</span>
+                        </div>
+                        <a href="#teste" class="btn btn-primary plan-btn">Começar grátis</a>
+                        <div class="plan-features">
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Até 5 Profissionais</li>
+                                <li><i class="fa-solid fa-check"></i> Tudo do Plano Doutor</li>
+                                <li><i class="fa-solid fa-check"></i> Controle financeiro avançado</li>
+                                <li><i class="fa-solid fa-check"></i> Emissão de notas fiscais</li>
+                                <li><i class="fa-solid fa-check"></i> Gestão de estoque</li>
+                                <li><i class="fa-solid fa-check"></i> Relatórios gerenciais</li>
+                                <li class="disabled"><i class="fa-solid fa-xmark"></i> Multi-unidades</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Plan 3: Clinica Mais -->
+                    <div class="pricing-card scroll-anim">
+                        <div class="plan-name">Clínica Mais</div>
+                        <div class="plan-desc">Para grandes redes e clínicas que precisam de poder máximo.</div>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="amount">397</span>
+                            <span class="period">/mês</span>
+                        </div>
+                        <a href="#falar" class="btn btn-outline plan-btn">Falar com consultor</a>
+                        <div class="plan-features">
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Profissionais ilimitados</li>
+                                <li><i class="fa-solid fa-check"></i> Tudo do Plano Clínica</li>
+                                <li><i class="fa-solid fa-check"></i> Gestão Multi-unidades</li>
+                                <li><i class="fa-solid fa-check"></i> API de integração</li>
+                                <li><i class="fa-solid fa-check"></i> Suporte prioritário 24/7</li>
+                                <li><i class="fa-solid fa-check"></i> Treinamento in-loco (opcional)</li>
+                                <li><i class="fa-solid fa-check"></i> Gerente de conta dedicado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contato" class="cta-section">
+            <div class="container">
+                <div class="cta-card scroll-anim">
+                    <div class="cta-content">
+                        <!-- Avatares -->
+                        <div class="cta-avatars">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="Especialista de Atendimento 1">
+                            <img src="https://i.pravatar.cc/150?img=5" alt="Especialista de Atendimento 2">
+                            <img src="https://i.pravatar.cc/150?img=8" alt="Especialista de Atendimento 3">
+                        </div>
+                        
+                        <div class="cta-pill">Fale com nossos especialistas</div>
+                        
+                        <h2>Estamos aqui pra te ajudar!</h2>
+                        <p>Descubra o que torna nosso atendimento tão especial. Entre em contato conosco. 💙</p>
+                        
+                        <a href="#contato" class="btn-white">
+                            Conversar com especialista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Social -->
+                <div class="footer-col brand-col">
+                    <a href="#" class="logo">CLINI<span>MEDIC</span></a>
+                    <p>O software médico mais completo, moderno e seguro para a sua clínica. Transforme a gestão e o atendimento dos seus pacientes com facilidade.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Links -->
+                <div class="footer-col">
+                    <h3>Produto</h3>
+                    <ul>
+                        <li><a href="#funcionalidades">Recursos</a></li>
+                        <li><a href="#planos">Planos e Preços</a></li>
+                        <li><a href="#">Agendamento Inteligente</a></li>
+                        <li><a href="#">Prontuário Eletrônico</a></li>
+                        <li><a href="#">Faturamento TISS</a></li>
+                        <li><a href="#">Telemedicina</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Links -->
+                <div class="footer-col">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Blog Oficial</a></li>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Certifications -->
+                <div class="footer-col cert-col">
+                    <h3>Certificações</h3>
+                    <div class="cert-grid">
+                        <div class="cert-badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>100%<br>LGPD</span>
+                        </div>
+                        <div class="cert-badge">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>SSL<br>256-bit</span>
+                        </div>
+                        <div class="cert-badge">
+                            <i class="fa-solid fa-server"></i>
+                            <span>AWS<br>Cloud</span>
+                        </div>
+                        <div class="cert-badge">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <span>Padrão<br>SBIS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 CLINIMEDIC Gestão em Saúde LTDA. Todos os direitos reservados. CNPJ: 00.000.000/0001-00.</p>
+                <p>Feito com 💙 para profissionais da saúde.</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- Scripts CDN -->
     <!-- GSAP -->
@@ -849,6 +2696,58 @@
                             trigger: el,
                             start: 'top 85%',
                             toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            gsap.utils.toArray('.scroll-anim-left').forEach((el) => {
+                gsap.fromTo(el, 
+                    { x: -50, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 1.2,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            gsap.utils.toArray('.scroll-anim-right').forEach((el) => {
+                gsap.fromTo(el, 
+                    { x: 50, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 1.2,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Staggered animation for Security Items
+            gsap.utils.toArray('.security-item').forEach((item, i) => {
+                gsap.fromTo(item,
+                    { opacity: 0, y: 15 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.6,
+                        delay: i * 0.15,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: '.security-list',
+                            start: 'top 85%'
                         }
                     }
                 );
